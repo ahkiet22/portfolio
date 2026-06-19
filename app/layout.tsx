@@ -1,63 +1,55 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Press_Start_2P, VT323 } from "next/font/google";
+import {
+  Archivo_Narrow,
+  Hanken_Grotesk,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
-const ibmPlexMono = IBM_Plex_Mono({
+const archivoNarrow = Archivo_Narrow({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-plex-mono",
+  weight: ["600", "700"],
+  variable: "--font-archivo-narrow",
 });
 
-// const pixelFont = Press_Start_2P({
-//   weight: "400",
-//   subsets: ["latin"],
-//   variable: "--font-pixel",
-// });
-
-const vtFont = VT323({
-  weight: "400",
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-vt",
+  weight: ["400"],
+  variable: "--font-hanken-grotesk",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Ahkiet | Full-Stack Developer Portfolio",
+  title: "Ahkit - Software Engineer",
   description:
-    "Personal portfolio of Ahkiet – Full-Stack Developer. Showcasing projects, skills, experience, and notable products.",
+    "Neo-brutalist software engineer portfolio for Ahkit, featuring work experience, Framer templates, and selected digital product work.",
   keywords: [
-    "Ahkiet",
-    "Full-Stack Developer",
-    "Web Developer",
+    "Ahkit",
+    "Software Engineer",
     "Portfolio",
     "Next.js",
     "React",
-    "Node.js",
-    "Frontend",
-    "Backend",
+    "Framer",
+    "Frontend Development",
   ],
-  authors: [{ name: "Ahkiet" }],
+  authors: [{ name: "Ahkit" }],
   openGraph: {
-    title: "Ahkiet | Full-Stack Developer Portfolio",
+    title: "Ahkit - Software Engineer",
     description:
-      "Explore Ahkiet's portfolio – Full-Stack Developer with a focus on web, UI/UX, and backend projects.",
-    url: "https://ahkiet.vercel.app",
-    siteName: "Ahkiet Portfolio",
+      "Explore Ahkit's software engineering portfolio, work experience, and featured Framer template projects.",
+    url: "https://example.com",
+    siteName: "Ahkit Portfolio",
     images: [
       {
-        url: "/avatar-nft.png", // replace with actual image
+        url: "/images/hero-portrait.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahkiet Portfolio",
+        alt: "Ahkit Portfolio",
       },
     ],
     locale: "en_US",
@@ -65,18 +57,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahkiet | Full-Stack Developer Portfolio",
+    title: "Ahkit - Software Engineer",
     description:
-      "Ahkiet's personal portfolio – showcasing web development projects, skills, and experience.",
-    images: ["/avatar-nft.png"],
-    creator: "@kiet1822",
+      "Ahkit's personal portfolio showcasing software engineering experience and selected Framer template projects.",
+    images: ["/images/hero-portrait.jpg"],
   },
   robots: {
     index: true,
     follow: true,
     nocache: false,
   },
-  metadataBase: new URL("https://ahkiet.vercel.app"),
+  metadataBase: new URL("https://example.com"),
 };
 
 export default function RootLayout({
@@ -85,13 +76,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html className="scroll-smooth" lang="en">
       <body
-        className={`${ibmPlexMono.variable} ${vtFont.variable} antialiased`}
+        className={`${archivoNarrow.variable} ${hankenGrotesk.variable} ${jetBrainsMono.variable} bg-background font-body-md text-primary antialiased`}
       >
-        <div className="black-background"></div>
-        <div className="water-glow"></div>
-        <div className="retro-background"></div>
         {children}
       </body>
     </html>
